@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEJASWINI.S — Aspiring AI Engineer &amp; Full-Stack Developer</title>
+  <meta name="description" content="Personal portfolio of Tejaswini S, Computer Science and Engineering student, aspiring AI/ML Engineer, and Full-Stack Developer." />
+  <meta name="author" content="Tejaswini S" />
+  <meta property="og:title" content="TEJASWINI.S — AI Engineer &amp; Full-Stack Developer" />
+  <meta property="og:type" content="website" />
+
+  <!-- Typography: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: {
+              dark: '#07070a',
+              light: '#f8f9fc',
+            },
+            surface: {
+              dark: '#111116',
+              light: '#ffffff',
+            },
+            accent: {
+              DEFAULT: '#6366f1',
+              soft: '#818cf8',
+              cyan: '#06b6d4',
+            }
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% 0' },
+              '100%': { backgroundPosition: '-200% 0' },
+            },
+            blink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            },
+            toastIn: {
+              '0%': { opacity: '0', transform: 'translate(-50%, 20px) scale(0.95)' },
+              '100%': { opacity: '1', transform: 'translate(-50%, 0) scale(1)' },
+            }
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'shimmer': 'shimmer 6s linear infinite',
+            'blink': 'blink 1s step-end infinite',
+            'toast-in': 'toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18, Babel & Lucide Icons -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Architectural Grid */
+    .bg-grid-pattern {
+      background-size: 52px 52px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+    html:not(.dark) .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+    }
+
+    /* Animated Gradient Text */
+    .gradient-text {
+      background: linear-gradient(120deg, #6366f1, #a855f7, #06b6d4, #6366f1);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Mouse-Tracking Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        rgba(99, 102, 241, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(113, 113, 122, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.7);
+    }
+
+    /* Modal & Palette Entrance */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle Pulse Ring */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .pulse-ring::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #6366f1;
+      animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-canvas-light text-zinc-900 dark:bg-canvas-dark dark:text-zinc-100 transition-colors duration-300 selection:bg-indigo-500/30 selection:text-indigo-200">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
+
+    /* =========================================================================
+       EDITABLE PORTFOLIO CONTENT
+    ========================================================================= */
+    const PORTFOLIO_DATA = {
+      name: "TEJASWINI.S",
+      roleBadge: "Aspiring AI/ML Engineer · Full-Stack Developer",
+      heroHeadline: "TEJASWINI.S",
+      typingRoles: [
+        "Building intelligent AI & ML systems.",
+        "Engineering reliable full-stack web apps.",
+        "Turning data into actionable software.",
+        "Competing & building at national hackathons."
+      ],
+      heroSubtext:
+        "Computer Science and Engineering undergraduate at Sathyabama Institute of Science and Technology. Focused on Artificial Intelligence, data-driven problem solving, and building reliable full-stack applications.",
+      stats: [
+        { value: "9.17", suffix: "/10", label: "Cumulative GPA" },
+        { value: "3", suffix: "rd", label: "Dept. Rank (CSE)" },
+        { value: "2", suffix: "+", label: "Tech Internships" },
+        { value: "1", suffix: "st", label: "IgniteX'26 Winner" }
+      ],
+      about: {
+        paragraphs: [
+          "I am a Computer Science and Engineering student driven by a deep curiosity for Artificial Intelligence, Machine Learning, and full-stack software engineering. I enjoy moving from raw concepts to functional systems—combining clean frontend interfaces with structured backend architectures.",
+          "Through academic rigour, industry internships, and national-level hackathons, I continuously refine my craft around one goal: building intelligent, dependable software that solves meaningful real-world problems."
+        ],
+        education: {
+          degree: "Bachelor of Engineering (B.E.)",
+          major: "Computer Science and Engineering",
+          institution: "Sathyabama Institute of Science and Technology",
+          period: "2025 – Present",
+          gpa: "9.17 / 10"
+        }
+      },
+      skills: [
+        { category: "Programming", icon: "Terminal", items: ["C", "Python", "Java"] },
+        { category: "Frontend", icon: "Layers", items: ["HTML", "CSS", "JavaScript", "React.js"] },
+        { category: "Backend", icon: "Cpu", items: ["Node.js", "Express.js"] },
+        { category: "Database", icon: "Database", items: ["MongoDB", "MySQL"] },
+        { category: "Tools", icon: "Wrench", items: ["Git", "GitHub", "VS Code"] }
+      ],
+      internships: [
+        {
+          role: "AI Intern",
+          company: "CodeAlpha",
+          period: "June – July 2026",
+          tags: ["Python", "Machine Learning", "NLP"],
+          summary:
+            "Developed and evaluated practical Artificial Intelligence applications in Python, applying core machine learning workflows and natural language processing techniques to real-world problem statements."
+        },
+        {
+          role: "Full Stack Web Development Intern",
+          company: "Future Interns",
+          period: "Virtual Internship",
+          tags: ["HTML/CSS", "JavaScript", "Node.js", "MongoDB"],
+          summary:
+            "Engineered and deployed end-to-end web applications, focusing on responsive UI design, structured backend logic, database integration, and clean production delivery."
+        }
+      ],
+      projects: [
+        {
+          id: "leadstream-crm",
+          title: "LeadStream CRM",
+          category: "AI & Full-Stack",
+          summary:
+            "A centralized platform that manages the complete customer journey, from initial enquiry to successful conversion, using automation and AI-driven insights.",
+          highlights: [
+            "End-to-end lead lifecycle tracking from initial enquiry through conversion.",
+            "Workflow automation to reduce manual follow-up overhead.",
+            "AI-driven insights designed to surface high-priority leads and pipeline bottlenecks."
+          ],
+          stack: ["JavaScript", "Node.js", "Express.js", "MongoDB", "AI Insights"],
+          previewType: "crm"
+        },
+        {
+          id: "lambroise-restaurant",
+          title: "Lambroise Restaurant",
+          category: "Web Application",
+          summary:
+            "A modern restaurant application where customers can explore the restaurant menu, order food, reserve tables, and manage their orders.",
+          highlights: [
+            "Interactive digital menu exploration with clean visual hierarchy.",
+            "Seamless online food ordering and order management flow.",
+            "Integrated table reservation experience built for speed across devices."
+          ],
+          stack: ["HTML", "CSS", "JavaScript", "Responsive UI"],
+          previewType: "restaurant"
+        },
+        {
+          id: "skill-gap-analyzer",
+          title: "Process Skill Gap Analyzer",
+          category: "Intelligent Analytics",
+          summary:
+            "An intelligent assessment application that evaluates technical profiles against industry benchmarks, pinpoints missing capabilities, and suggests structured learning roadmaps.",
+          highlights: [
+            "Structured comparison of current skills against target role benchmarks.",
+            "Automated identification of high-impact skill gaps.",
+            "Actionable roadmap generation to guide continuous technical growth."
+          ],
+          stack: ["Python", "JavaScript", "HTML", "CSS"],
+          previewType: "analyzer"
+        }
+      ],
+      achievements: [
+        {
+          title: "Chancellor Scholarship Award 2026",
+          tag: "Rank 3 · CSE",
+          description:
+            "Recognized for academic excellence after securing 3rd rank in the Computer Science and Engineering department."
+        },
+        {
+          title: "IgniteX'26 – Winner",
+          tag: "1st Place · National",
+          description:
+            "Secured 1st place in the National Level Symposium conducted by Sathyabama Institute of Science and Technology."
+        }
+      ],
+      certifications: [
+        {
+          title: "Deloitte Data Analytics Job Simulation",
+          issuer: "Deloitte",
+          description:
+            "Completed practical industry tasks covering data analysis, forensic technology, visualization, and deriving actionable insights from complex datasets."
+        },
+        {
+          title: "Python for Data Science",
+          issuer: "NPTEL",
+          description:
+            "Core training in Python-based data manipulation, numerical computing, and statistical analysis workflows."
+        },
+        {
+          title: "Web Development Credential",
+          issuer: "IBM SkillsBuild",
+          description:
+            "Verified foundation across semantic HTML5, modern CSS3, and interactive frontend engineering."
+        },
+        {
+          title: "Python Certification",
+          issuer: "HackerRank",
+          description:
+            "Validated proficiency in Python programming, algorithmic problem-solving, and structured data handling."
+        }
+      ],
+      hackathons: [
+        {
+          title: "Smart India Hackathon (SIH) 2026",
+          status: "Shortlisted",
+          year: "2026",
+          description:
+            "Shortlisted for building an innovative technical solution addressing real-world national problem statements."
+        },
+        {
+          title: "Smart India Hackathon (SIH) 2025",
+          status: "Participant",
+          year: "2025",
+          description:
+            "Collaborated on system architecture and prototyping for national domain optimization challenges."
+        },
+        {
+          title: "National Level Innovation Hackathon",
+          status: "Participant",
+          year: "2026",
+          description:
+            "Developed collaborative engineering blueprints at the innovation challenge hosted by Sathyabama Institute of Science and Technology."
+        }
+      ],
+      contact: {
+        email: "chitratejas2008@gmail.com",
+        links: [
+          {
+            label: "LinkedIn",
+            handle: "linkedin.com/in/tejaswini-s",
+            url: "https://www.linkedin.com/in/tejaswini-s-a27642380?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+            icon: "Linkedin"
+          },
+          {
+            label: "GitHub",
+            handle: "github.com/tejaswini-2008",
+            url: "https://github.com/tejaswini-2008",
+            icon: "Github"
+          },
+          {
+            label: "GeeksforGeeks",
+            handle: "geeksforgeeks.org/profile/chitrate9oyb",
+            url: "https://www.geeksforgeeks.org/profile/chitrate9oyb?from=explore",
+            icon: "Code2"
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       LUCIDE ICON WRAPPER
+    ========================================================================= */
+    const Icon = ({ name, className = "w-4 h-4", strokeWidth = 1.75 }) => {
+      const containerRef = useRef(null);
+
+      useEffect(() => {
+        if (containerRef.current && window.lucide && window.lucide.icons[name]) {
+          containerRef.current.innerHTML = "";
+          const svg = window.lucide.createElement(window.lucide.icons[name]);
+          svg.setAttribute("class", className);
+          svg.setAttribute("stroke-width", strokeWidth);
+          containerRef.current.appendChild(svg);
+        }
+      }, [name, className, strokeWidth]);
+
+      return (
+        <span
+          ref={containerRef}
+          className="inline-flex items-center justify-center shrink-0"
+          aria-hidden="true"
+        />
+      );
+    };
+
+    /* =========================================================================
+       INTERACTIVE SPOTLIGHT + SUBTLE 3D TILT CARD
+    ========================================================================= */
+    const SpotlightCard = ({ children, className = "", tilt = false, onClick, role, tabIndex, onKeyDown }) => {
+      const cardRef = useRef(null);
+
+      const handleMouseMove = (e) => {
+        const el = cardRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        el.style.setProperty("--mouse-x", `${x}px`);
+        el.style.setProperty("--mouse-y", `${y}px`);
+
+        if (tilt) {
+          const rotateY = ((x / rect.width) - 0.5) * 6;
+          const rotateX = ((y / rect.height) - 0.5) * -6;
+          el.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+        }
+      };
+
+      const handleMouseLeave = () => {
+        const el = cardRef.current;
+        if (!el) return;
+        if (tilt) {
+          el.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        }
+      };
+
+      return (
+        <div
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          onClick={onClick}
+          onKeyDown={onKeyDown}
+          role={role}
+          tabIndex={tabIndex}
+          className={`spotlight-card ${className}`}
+        >
+          {children}
+        </div>
+      );
+    };
+
+    /* =========================================================================
+       NEURAL PARTICLE NETWORK CANVAS (HERO BACKGROUND)
+    ========================================================================= */
+    const NeuralCanvas = ({ theme }) => {
+      const canvasRef = useRef(null);
+
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let animId;
+        let mouse = { x: null, y: null };
+
+        const resize = () => {
+          canvas.width = canvas.offsetWidth;
+          canvas.height = canvas.offsetHeight;
+        };
+        resize();
+        window.addEventListener("resize", resize);
+
+        const count = Math.min(55, Math.floor(window.innerWidth / 24));
+        const nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 1.1
+        }));
+
+        const onMouseMove = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+        };
+        const onMouseLeave = () => {
+          mouse.x = null;
+          mouse.y = null;
+        };
+
+        window.addEventListener("mousemove", onMouseMove, { passive: true });
+        window.addEventListener("mouseleave", onMouseLeave);
+
+        const draw = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const isDark = theme === "dark";
+          const dotColor = isDark ? "rgba(129, 140, 248, 0.55)" : "rgba(79, 70, 229, 0.4)";
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+            if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+            // Gentle attraction toward mouse
+            if (mouse.x !== null && mouse.y !== null) {
+              const dx = mouse.x - n.x;
+              const dy = mouse.y - n.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 160 && dist > 1) {
+                n.x += (dx / dist) * 0.35;
+                n.y += (dy / dist) * 0.35;
+              }
+            }
+
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = dotColor;
+            ctx.fill();
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const d = Math.hypot(n.x - m.x, n.y - m.y);
+              if (d < 130) {
+                const alpha = (1 - d / 130) * (isDark ? 0.2 : 0.14);
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+          animId = requestAnimationFrame(draw);
+        };
+
+        draw();
+        return () => {
+          cancelAnimationFrame(animId);
+          window.removeEventListener("resize", resize);
+          window.removeEventListener("mousemove", onMouseMove);
+          window.removeEventListener("mouseleave", onMouseLeave);
+        };
+      }, [theme]);
+
+      return (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full pointer-events-none opacity-85"
+        />
+      );
+    };
+
+    /* =========================================================================
+       SCROLL REVEAL WRAPPER
+    ========================================================================= */
+    const Reveal = ({ children, className = "", delay = 0 }) => {
+      const ref = useRef(null);
+      const [visible, setVisible] = useState(false);
+
+      useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              setVisible(true);
+              observer.unobserve(el);
+            }
+          },
+          { threshold: 0.1 }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <div
+          ref={ref}
+          style={{ transitionDelay: `${delay}ms` }}
+          className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+        >
+          {children}
+        </div>
+      );
+    };
+
+    /* =========================================================================
+       SPRING CUSTOM CURSOR (DESKTOP FINE POINTER)
+    ========================================================================= */
+    const CustomCursor = () => {
+      const [enabled, setEnabled] = useState(false);
+      const [hovering, setHovering] = useState(false);
+      const dotRef = useRef(null);
+      const ringRef = useRef(null);
+
+      useEffect(() => {
+        if (!window.matchMedia("(pointer: fine)").matches) return;
+        setEnabled(true);
+
+        let mouseX = -100, mouseY = -100;
+        let ringX = -100, ringY = -100;
+        let animId;
+
+        const onMove = (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (dotRef.current) {
+            dotRef.current.style.transform = `translate3d(${mouseX - 3}px, ${mouseY - 3}px, 0)`;
+          }
+          const target = e.target.closest("a, button, input, textarea, [role='button']");
+          setHovering(Boolean(target));
+        };
+
+        const loop = () => {
+          ringX += (mouseX - ringX) * 0.18;
+          ringY += (mouseY - ringY) * 0.18;
+          if (ringRef.current) {
+            const offset = hovering ? 20 : 14;
+            ringRef.current.style.transform = `translate3d(${ringX - offset}px, ${ringY - offset}px, 0)`;
+          }
+          animId = requestAnimationFrame(loop);
+        };
+
+        window.addEventListener("mousemove", onMove, { passive: true });
+        loop();
+        return () => {
+          window.removeEventListener("mousemove", onMove);
+          cancelAnimationFrame(animId);
+        };
+      }, [hovering]);
+
+      if (!enabled) return null;
+
+      return (
+        <>
+          <div
+            ref={dotRef}
+            aria-hidden="true"
+            className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-indigo-500 pointer-events-none z-50 hidden md:block"
+          />
+          <div
+            ref={ringRef}
+            aria-hidden="true"
+            className={`fixed top-0 left-0 rounded-full border pointer-events-none z-50 hidden md:block transition-[width,height,background-color,border-color] duration-200 ${
+              hovering
+                ? "w-10 h-10 border-indigo-400/80 bg-indigo-500/10"
+                : "w-7 h-7 border-zinc-400/40 dark:border-zinc-500/45 bg-transparent"
+            }`}
+          />
+        </>
+      );
+    };
+
+    /* =========================================================================
+       SCROLL PROGRESS BAR + FLOATING BACK TO TOP
+    ========================================================================= */
+    const ScrollProgress = () => {
+      const [progress, setProgress] = useState(0);
+
+      useEffect(() => {
+        const onScroll = () => {
+          const total = document.documentElement.scrollHeight - window.innerHeight;
+          const current = window.scrollY;
+          setProgress(total > 0 ? Math.min(100, (current / total) * 100) : 0);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+      }, []);
+
+      return (
+        <>
+          <div className="fixed top-0 left-0 right-0 h-[2.5px] z-50 bg-transparent pointer-events-none">
+            <div
+              className="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 transition-[width] duration-75"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+
+          {progress > 15 && (
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-label="Back to top"
+              className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 shadow-lg flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:border-indigo-500 hover:text-indigo-500 hover:-translate-y-1 transition-all"
+            >
+              <Icon name="ArrowUp" className="w-4 h-4" />
+            </button>
+          )}
+        </>
+      );
+    };
+
+    /* =========================================================================
+       COMMAND PALETTE (CTRL+K / CMD+K)
+    ========================================================================= */
+    const CommandPalette = ({ open, onClose, toggleTheme, theme, onCopyEmail }) => {
+      const [query, setQuery] = useState("");
+      const inputRef = useRef(null);
+
+      const commands = useMemo(() => [
+        { label: "Go to About & Education", icon: "GraduationCap", action: () => { window.location.hash = "#about"; } },
+        { label: "Go to Technical Skills", icon: "Terminal", action: () => { window.location.hash = "#skills"; } },
+        { label: "Go to Internships", icon: "Briefcase", action: () => { window.location.hash = "#experience"; } },
+        { label: "Go to Projects", icon: "Layers", action: () => { window.location.hash = "#projects"; } },
+        { label: "Go to Achievements", icon: "Trophy", action: () => { window.location.hash = "#achievements"; } },
+        { label: "Go to Certifications", icon: "Award", action: () => { window.location.hash = "#certifications"; } },
+        { label: "Go to Hackathons", icon: "Zap", action: () => { window.location.hash = "#hackathons"; } },
+        { label: "Go to Contact", icon: "Mail", action: () => { window.location.hash = "#contact"; } },
+        { label: `Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`, icon: theme === "dark" ? "Sun" : "Moon", action: toggleTheme },
+        { label: "Copy Email Address", icon: "Copy", action: onCopyEmail },
+        { label: "Open GitHub Profile", icon: "Github", action: () => window.open(PORTFOLIO_DATA.contact.links[1].url, "_blank") },
+        { label: "Open LinkedIn Profile", icon: "Linkedin", action: () => window.open(PORTFOLIO_DATA.contact.links[0].url, "_blank") },
+        { label: "Open GeeksforGeeks Profile", icon: "Code2", action: () => window.open(PORTFOLIO_DATA.contact.links[2].url, "_blank") },
+      ], [theme, toggleTheme, onCopyEmail]);
+
+      const filtered = commands.filter((c) => c.label.toLowerCase().includes(query.toLowerCase()));
+
+      useEffect(() => {
+        if (open) {
+          setQuery("");
+          setTimeout(() => inputRef.current?.focus(), 40);
+        }
+      }, [open]);
+
+      if (!open) return null;
+
+      return (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/65 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <div
+            className="animate-modal w-full max-w-lg rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111116] shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
+              <Icon name="Search" className="w-4 h-4 text-zinc-400" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Jump to section, toggle theme, or open links..."
+                className="w-full bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none"
+              />
+              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 text-zinc-400">
+                ESC
+              </kbd>
+            </div>
+            <div className="max-h-72 overflow-y-auto p-2">
+              {filtered.length === 0 ? (
+                <p className="text-xs text-zinc-500 text-center py-8">No matching commands.</p>
+              ) : (
+                filtered.map((cmd) => (
+                  <button
+                    key={cmd.label}
+                    onClick={() => {
+                      cmd.action();
+                      onClose();
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm text-zinc-700 dark:text-zinc-300 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
+                  >
+                    <Icon name={cmd.icon} className="w-4 h-4 text-zinc-400" />
+                    <span>{cmd.label}</span>
+                  </button>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* =========================================================================
+       SECTION HEADER
+    ========================================================================= */
+    const SectionHeader = ({ index, label, title }) => (
+      <div className="mb-12 md:mb-14">
+        <div className="flex items-center gap-3 mb-3">
+          <span className="font-mono text-xs text-indigo-500 dark:text-indigo-400 tracking-wider">
+            {index}
+          </span>
+          <span className="h-px w-8 bg-gradient-to-r from-indigo-500/70 to-transparent" />
+          <span className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            {label}
+          </span>
+        </div>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          {title}
+        </h2>
+      </div>
+    );
+
+    /* =========================================================================
+       NAVBAR
+    ========================================================================= */
+    const Navbar = ({ theme, toggleTheme, activeSection, onOpenPalette }) => {
+      const [menuOpen, setMenuOpen] = useState(false);
+      const [scrolled, setScrolled] = useState(false);
+
+      const navLinks = [
+        { id: "about", label: "About" },
+        { id: "skills", label: "Skills" },
+        { id: "experience", label: "Experience" },
+        { id: "projects", label: "Projects" },
+        { id: "achievements", label: "Achievements" },
+        { id: "certifications", label: "Certifications" },
+        { id: "hackathons", label: "Hackathons" },
+        { id: "contact", label: "Contact" }
+      ];
+
+      useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 18);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+      }, []);
+
+      return (
+        <header
+          className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+            scrolled
+              ? "bg-white/80 dark:bg-[#07070a]/80 backdrop-blur-xl border-b border-zinc-200/70 dark:border-zinc-800/80 shadow-sm"
+              : "bg-transparent border-b border-transparent"
+          }`}
+        >
+          <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a
+              href="#top"
+              className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 group"
+            >
+              <span className="relative w-2.5 h-2.5 rounded-full bg-indigo-500 pulse-ring" />
+              <span className="group-hover:text-indigo-500 transition-colors">{PORTFOLIO_DATA.name}</span>
+            </a>
+
+            <ul className="hidden lg:flex items-center gap-1">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={`#${link.id}`}
+                      className={`px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-all ${
+                        isActive
+                          ? "text-indigo-600 dark:text-indigo-300 bg-indigo-500/10"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50"
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={onOpenPalette}
+                aria-label="Open quick command menu"
+                className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 hover:border-indigo-500/50 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              >
+                <Icon name="Search" className="w-3.5 h-3.5" />
+                <kbd className="font-mono text-[10px]">Ctrl K</kbd>
+              </button>
+
+              <button
+                onClick={toggleTheme}
+                aria-label="Toggle theme"
+                className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-indigo-500 hover:border-indigo-500/50 transition-all"
+              >
+                <Icon name={theme === "dark" ? "Sun" : "Moon"} className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Toggle menu"
+                className="lg:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300"
+              >
+                <Icon name={menuOpen ? "X" : "Menu"} className="w-4 h-4" />
+              </button>
+            </div>
+          </nav>
+
+          {menuOpen && (
+            <div className="lg:hidden bg-white/95 dark:bg-[#07070a]/95 backdrop-blur-xl border-b border-zinc-200 dark:border-zinc-800 px-6 py-4">
+              <ul className="grid grid-cols-2 gap-2">
+                {navLinks.map((link) => (
+                  <li key={link.id}>
+                    <a
+                      href={`#${link.id}`}
+                      onClick={() => setMenuOpen(false)}
+                      className="block py-2 px-3 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-indigo-500/10 hover:text-indigo-500 transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </header>
+      );
+    };
+
+    /* =========================================================================
+       HERO SECTION WITH TYPING ANIMATION & INTERACTIVE NEURAL CANVAS
+    ========================================================================= */
+    const Hero = ({ theme }) => {
+      const [roleIdx, setRoleIdx] = useState(0);
+      const [charIdx, setCharIdx] = useState(0);
+      const [deleting, setDeleting] = useState(false);
+
+      useEffect(() => {
+        const currentText = PORTFOLIO_DATA.typingRoles[roleIdx];
+        let timeout;
+
+        if (!deleting && charIdx < currentText.length) {
+          timeout = setTimeout(() => setCharIdx((c) => c + 1), 42);
+        } else if (!deleting && charIdx === currentText.length) {
+          timeout = setTimeout(() => setDeleting(true), 1900);
+        } else if (deleting && charIdx > 0) {
+          timeout = setTimeout(() => setCharIdx((c) => c - 1), 24);
+        } else if (deleting && charIdx === 0) {
+          setDeleting(false);
+          setRoleIdx((i) => (i + 1) % PORTFOLIO_DATA.typingRoles.length);
+        }
+        return () => clearTimeout(timeout);
+      }, [charIdx, deleting, roleIdx]);
+
+      const typedText = PORTFOLIO_DATA.typingRoles[roleIdx].slice(0, charIdx);
+
+      return (
+        <section
+          id="top"
+          className="relative min-h-[94vh] flex items-center pt-28 pb-16 px-6 overflow-hidden"
+        >
+          <div className="absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,#000_55%,transparent_100%)] pointer-events-none" />
+          <NeuralCanvas theme={theme} />
+
+          {/* Ambient Glow Orbs */}
+          <div
+            aria-hidden="true"
+            className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[760px] h-[360px] bg-indigo-500/15 blur-[130px] rounded-full pointer-events-none"
+          />
+
+          <div className="relative max-w-6xl mx-auto w-full">
+            <div className="max-w-3xl space-y-6">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+                <span className="font-mono text-xs text-zinc-700 dark:text-zinc-300 tracking-tight">
+                  {PORTFOLIO_DATA.roleBadge}
+                </span>
+              </div>
+
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[1.03] text-zinc-900 dark:text-zinc-50">
+                <span className="gradient-text">{PORTFOLIO_DATA.heroHeadline}</span>
+              </h1>
+
+              {/* Interactive Typewriter Line */}
+              <div className="min-h-[2.2rem] sm:min-h-[2.5rem] flex items-center">
+                <p className="text-xl sm:text-2xl font-medium tracking-tight text-zinc-800 dark:text-zinc-200 font-mono">
+                  <span className="text-indigo-500 mr-2">&gt;</span>
+                  {typedText}
+                  <span className="inline-block w-2 h-5 ml-1 bg-indigo-500 align-middle animate-blink" />
+                </p>
+              </div>
+
+              <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+                {PORTFOLIO_DATA.heroSubtext}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-500 hover:-translate-y-0.5 transition-all shadow-lg shadow-indigo-500/25"
+                >
+                  <span>Explore Projects</span>
+                  <Icon name="ArrowUpRight" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-sm text-zinc-800 dark:text-zinc-200 hover:border-indigo-500/60 hover:-translate-y-0.5 transition-all"
+                >
+                  <span>Get in Touch</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Interactive Highlight Metrics Bar */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16">
+              {PORTFOLIO_DATA.stats.map((stat, i) => (
+                <SpotlightCard
+                  key={stat.label}
+                  className="p-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-[#111116]/80 backdrop-blur-md hover:border-indigo-500/40"
+                >
+                  <div className="text-2xl sm:text-3xl font-bold font-mono text-zinc-900 dark:text-zinc-50">
+                    {stat.value}
+                    <span className="text-indigo-500 text-lg">{stat.suffix}</span>
+                  </div>
+                  <div className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mt-1">
+                    {stat.label}
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    /* =========================================================================
+       01. ABOUT & EDUCATION
+    ========================================================================= */
+    const AboutEducation = () => {
+      const { paragraphs, education } = PORTFOLIO_DATA.about;
+
+      return (
+        <section id="about" className="py-24 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+          <div className="max-w-6xl mx-auto">
+            <Reveal>
+              <SectionHeader index="01" label="Profile" title="About & Academic Foundation" />
+            </Reveal>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <Reveal className="lg:col-span-7 space-y-5">
+                {paragraphs.map((text, idx) => (
+                  <p
+                    key={idx}
+                    className="text-base sm:text-[17px] leading-[1.85] text-zinc-600 dark:text-zinc-400"
+                  >
+                    {text}
+                  </p>
+                ))}
+              </Reveal>
+
+              <Reveal delay={120} className="lg:col-span-5">
+                <SpotlightCard
+                  tilt
+                  className="p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] hover:border-indigo-500/50"
+                >
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-indigo-500 dark:text-indigo-400">
+                      <Icon name="GraduationCap" className="w-4 h-4" />
+                      Education
+                    </span>
+                    <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
+                      {education.period}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">
+                    {education.degree}
+                  </h3>
+                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                    {education.major}
+                  </p>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6">
+                    {education.institution}
+                  </p>
+
+                  <div className="pt-5 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between">
+                    <span className="text-xs uppercase tracking-wider font-mono text-zinc-500">
+                      Cumulative GPA
+                    </span>
+                    <span className="font-mono text-base font-semibold px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300">
+                      {education.gpa}
+                    </span>
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    /* =========================================================================
+       02. INTERACTIVE FILTERABLE TECHNICAL SKILLS
+    ========================================================================= */
+    const SkillsSection = () => {
+      const [activeCategory, setActiveCategory] = useState("All");
+      const categories = ["All", ...PORTFOLIO_DATA.skills.map((s) => s.category)];
+
+      const visibleGroups =
+        activeCategory === "All"
+          ? PORTFOLIO_DATA.skills
+          : PORTFOLIO_DATA.skills.filter((s) => s.category === activeCategory);
+
+      return (
+        <section id="skills" className="py-24 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+          <div className="max-w-6xl mx-auto">
+            <Reveal>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="font-mono text-xs text-indigo-500 dark:text-indigo-400 tracking-wider">02</span>
+                    <span className="h-px w-8 bg-gradient-to-r from-indigo-500/70 to-transparent" />
+                    <span className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Stack</span>
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                    Technical Skills
+                  </h2>
+                </div>
+
+                {/* Interactive Filter Tabs */}
+                <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                        activeCategory === cat
+                          ? "bg-indigo-600 text-white shadow-sm"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {visibleGroups.map((group, idx) => (
+                <Reveal key={group.category} delay={idx * 60}>
+                  <SpotlightCard
+                    tilt
+                    className="h-full p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] hover:border-indigo-500/45"
+                  >
+                    <div className="flex items-center gap-3 mb-5">
+                      <div className="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                        <Icon name={group.icon} className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-sm font-semibold tracking-wide text-zinc-900 dark:text-zinc-100">
+                        {group.category}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-800 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 hover:-translate-y-0.5 transition-all cursor-default"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightCard>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    /* =========================================================================
+       03. ANIMATED TIMELINE INTERNSHIPS
+    ========================================================================= */
+    const ExperienceSection = () => (
+      <section id="experience" className="py-24 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+        <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <SectionHeader index="03" label="Experience" title="Internships" />
+          </Reveal>
+
+          <div className="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-indigo-500 before:via-purple-500/50 before:to-transparent">
+            {PORTFOLIO_DATA.internships.map((item, idx) => (
+              <Reveal key={item.role} delay={idx * 90}>
+                <div className="relative">
+                  <span className="absolute -left-[25px] sm:-left-[33px] top-7 w-4 h-4 rounded-full bg-canvas-light dark:bg-canvas-dark border-2 border-indigo-500 shadow-[0_0_12px_rgba(99,102,241,0.7)]" />
+                  <SpotlightCard className="p-6 sm:p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] hover:border-indigo-500/45">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                      <div>
+                        <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                          {item.role}
+                        </h3>
+                        <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                          {item.company}
+                        </p>
+                      </div>
+                      <span className="self-start font-mono text-xs px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400">
+                        {item.period}
+                      </span>
+                    </div>
+                    <p className="text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 mb-4">
+                      {item.summary}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {item.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightCard>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    /* =========================================================================
+       INTERACTIVE MINI-SANDBOX INSIDE PROJECT MODAL
+    ========================================================================= */
+    const ProjectInteractivePreview = ({ type }) => {
+      const [crmStage, setCrmStage] = useState("Qualified");
+      const [cartCount, setCartCount] = useState(1);
+      const [targetRole, setTargetRole] = useState("AI Engineer");
+
+      if (type === "crm") {
+        const stages = ["Enquiry", "Qualified", "Proposal", "Converted"];
+        return (
+          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090d] space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] text-indigo-500 uppercase">Interactive Pipeline Demo</span>
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500">AI Score: 92%</span>
+            </div>
+            <div className="grid grid-cols-4 gap-1.5">
+              {stages.map((st) => (
+                <button
+                  key={st}
+                  onClick={() => setCrmStage(st)}
+                  className={`py-2 px-1 rounded-lg font-mono text-[11px] transition-all ${
+                    crmStage === st
+                      ? "bg-indigo-600 text-white shadow-sm"
+                      : "bg-white dark:bg-zinc-900 text-zinc-500 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/50"
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Active lead status: <strong className="text-zinc-900 dark:text-zinc-100">{crmStage}</strong> — automated follow-up triggered.
+            </p>
+          </div>
+        );
+      }
+
+      if (type === "restaurant") {
+        return (
+          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090d] flex items-center justify-between gap-4">
+            <div>
+              <span className="font-mono text-[11px] text-indigo-500 uppercase block">Interactive Order Demo</span>
+              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 mt-0.5">Truffle Risotto · Table #04</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setCartCount((c) => Math.max(0, c - 1))}
+                className="w-7 h-7 rounded-lg border border-zinc-300 dark:border-zinc-700 text-sm font-mono hover:border-indigo-500"
+              >-</button>
+              <span className="font-mono text-sm w-5 text-center">{cartCount}</span>
+              <button
+                onClick={() => setCartCount((c) => c + 1)}
+                className="w-7 h-7 rounded-lg bg-indigo-600 text-white text-sm font-mono hover:bg-indigo-500"
+              >+</button>
+            </div>
+          </div>
+        );
+      }
+
+      const roleData = {
+        "AI Engineer": { match: 86, gap: "MLOps & Model Deployment" },
+        "Full-Stack Dev": { match: 92, gap: "Docker & CI/CD Pipelines" }
+      };
+
+      return (
+        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090d] space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] text-indigo-500 uppercase">Interactive Gap Simulation</span>
+            <div className="flex gap-1.5">
+              {Object.keys(roleData).map((role) => (
+                <button
+                  key={role}
+                  onClick={() => setTargetRole(role)}
+                  className={`px-2.5 py-1 rounded-md font-mono text-[11px] transition-colors ${
+                    targetRole === role
+                      ? "bg-indigo-600 text-white"
+                      : "bg-white dark:bg-zinc-900 text-zinc-500 border border-zinc-200 dark:border-zinc-800"
+                  }`}
+                >
+                  {role}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-500"
+              style={{ width: `${roleData[targetRole].match}%` }}
+            />
+          </div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Benchmark match: <strong className="text-indigo-500">{roleData[targetRole].match}%</strong> · Suggested next focus: <strong className="text-zinc-900 dark:text-zinc-100">{roleData[targetRole].gap}</strong>
+          </p>
+        </div>
+      );
+    };
+
+    /* =========================================================================
+       PROJECT MODAL
+    ========================================================================= */
+    const ProjectModal = ({ project, onClose }) => {
+      useEffect(() => {
+        if (!project) return;
+        const onKeyDown = (e) => { if (e.key === "Escape") onClose(); };
+        document.body.style.overflow = "hidden";
+        window.addEventListener("keydown", onKeyDown);
+        return () => {
+          document.body.style.overflow = "";
+          window.removeEventListener("keydown", onKeyDown);
+        };
+      }, [project, onClose]);
+
+      if (!project) return null;
+
+      return (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <div
+            className="animate-modal w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111116] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 mb-5">
+              <div>
+                <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                  {project.category}
+                </span>
+                <h3 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50 mt-1">
+                  {project.title}
+                </h3>
+              </div>
+              <button
+                onClick={onClose}
+                aria-label="Close modal"
+                className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+              >
+                <Icon name="X" className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 mb-5">
+              {project.summary}
+            </p>
+
+            {/* Live Interactive Widget */}
+            <div className="mb-6">
+              <ProjectInteractivePreview type={project.previewType} />
+            </div>
+
+            <div className="space-y-3 mb-6">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+                Key Capabilities
+              </h4>
+              <ul className="space-y-2">
+                {project.highlights.map((point, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-sm text-zinc-600 dark:text-zinc-400">
+                    <Icon name="ChevronRight" className="w-4 h-4 text-indigo-500 mt-0.5" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-5 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-md font-mono text-xs bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={PORTFOLIO_DATA.contact.links[1].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition-colors"
+              >
+                <span>View on GitHub</span>
+                <Icon name="ExternalLink" className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* =========================================================================
+       04. PROJECTS SECTION WITH 3D TILT + INTERACTIVE PREVIEW TRIGGER
+    ========================================================================= */
+    const ProjectsSection = ({ onSelectProject }) => (
+      <section id="projects" className="py-24 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+        <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <SectionHeader index="04" label="Selected Work" title="Featured Projects" />
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {PORTFOLIO_DATA.projects.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 90}>
+                <SpotlightCard
+                  tilt
+                  onClick={() => onSelectProject(project)}
+                  onKeyDown={(e) => e.key === "Enter" && onSelectProject(project)}
+                  role="button"
+                  tabIndex={0}
+                  className="group h-full flex flex-col justify-between p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] hover:border-indigo-500/60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <span className="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                        {project.category}
+                      </span>
+                      <span className="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-400 group-hover:border-indigo-500 group-hover:text-indigo-500 group-hover:rotate-12 transition-all">
+                        <Icon name="ArrowUpRight" className="w-4 h-4" />
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 mb-6">
+                      {project.summary}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-between">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.stack.slice(0, 3).map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="font-mono text-[11px] text-indigo-500 group-hover:translate-x-1 transition-transform">
+                      Interactive Demo →
+                    </span>
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    /* =========================================================================
+       05. ACHIEVEMENTS
+    ========================================================================= */
+    const AchievementsSection = () => (
+      <section id="achievements" className="py-24 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+        <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <SectionHeader index="05" label="Recognition" title="Achievements" />
+          </Reveal>
+
+          <div className="space-y-4">
+            {PORTFOLIO_DATA.achievements.map((item, idx) => (
+              <Reveal key={item.title} delay={idx * 90}>
+                <SpotlightCard className="p-7 sm:p-8 rounded-2xl border border-indigo-500/25 bg-gradient-to-r from-indigo-500/[0.07] via-white to-white dark:from-indigo-500/[0.09] dark:via-[#111116] dark:to-[#111116] flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:border-indigo-500/60">
+                  <div className="space-y-2 max-w-2xl">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-500">
+                        <Icon name="Trophy" className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed pl-12">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <span className="self-start sm:self-center shrink-0 font-mono text-xs font-medium px-4 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300">
+                    {item.tag}
+                  </span>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    /* =========================================================================
+       06. CERTIFICATIONS
+    ========================================================================= */
+    const CertificationsSection = () => (
+      <section id="certifications" className="py-24 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+        <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <SectionHeader index="06" label="Credentials" title="Certifications" />
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {PORTFOLIO_DATA.certifications.map((cert, idx) => (
+              <Reveal key={cert.title} delay={idx * 70}>
+                <SpotlightCard
+                  tilt
+                  className="h-full p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] hover:border-indigo-500/45"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                      {cert.issuer}
+                    </span>
+                    <Icon name="Award" className="w-4 h-4 text-zinc-400" />
+                  </div>
+                  <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+                    {cert.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {cert.description}
+                  </p>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    /* =========================================================================
+       07. HACKATHONS
+    ========================================================================= */
+    const HackathonsSection = () => (
+      <section id="hackathons" className="py-24 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+        <div className="max-w-6xl mx-auto">
+          <Reveal>
+            <SectionHeader index="07" label="Competitions" title="Hackathons" />
+          </Reveal>
+
+          <div className="space-y-4">
+            {PORTFOLIO_DATA.hackathons.map((hack, idx) => (
+              <Reveal key={hack.title} delay={idx * 80}>
+                <SpotlightCard
+                  className={`p-6 sm:p-7 rounded-2xl border bg-white dark:bg-[#111116] flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    hack.status === "Shortlisted"
+                      ? "border-indigo-500/40 hover:border-indigo-500/70"
+                      : "border-zinc-200 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700"
+                  }`}
+                >
+                  <div className="space-y-1.5 max-w-2xl">
+                    <div className="flex items-center gap-2.5">
+                      <Icon
+                        name="Zap"
+                        className={`w-4 h-4 ${
+                          hack.status === "Shortlisted"
+                            ? "text-indigo-500 dark:text-indigo-400"
+                            : "text-zinc-400"
+                        }`}
+                      />
+                      <h3 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                        {hack.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      {hack.description}
+                    </p>
+                  </div>
+                  <span
+                    className={`self-start sm:self-center shrink-0 font-mono text-xs px-3.5 py-1.5 rounded-full border ${
+                      hack.status === "Shortlisted"
+                        ? "bg-indigo-500/15 border-indigo-500/35 text-indigo-600 dark:text-indigo-300 font-medium"
+                        : "bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400"
+                    }`}
+                  >
+                    {hack.status}
+                  </span>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    /* =========================================================================
+       08. CONTACT SECTION
+    ========================================================================= */
+    const ContactSection = ({ onNotify }) => {
+      const [formState, setFormState] = useState({ name: "", email: "", message: "" });
+      const [copied, setCopied] = useState(false);
+
+      const copyEmail = () => {
+        navigator.clipboard?.writeText(PORTFOLIO_DATA.contact.email);
+        setCopied(true);
+        onNotify("Email copied to clipboard!");
+        setTimeout(() => setCopied(false), 2000);
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        setFormState({ name: "", email: "", message: "" });
+        onNotify("Message sent! Thank you for reaching out.");
+      };
+
+      return (
+        <section id="contact" className="py-24 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+          <div className="max-w-6xl mx-auto">
+            <Reveal>
+              <SectionHeader index="08" label="Connect" title="Get in Touch" />
+            </Reveal>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <Reveal className="lg:col-span-5 space-y-3">
+                <SpotlightCard className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 block">
+                      Email
+                    </span>
+                    <a
+                      href={`mailto:${PORTFOLIO_DATA.contact.email}`}
+                      className="text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-indigo-500 truncate block"
+                    >
+                      {PORTFOLIO_DATA.contact.email}
+                    </a>
+                  </div>
+                  <button
+                    onClick={copyEmail}
+                    aria-label="Copy email"
+                    className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-indigo-500 hover:border-indigo-500/50 transition-colors"
+                  >
+                    <Icon name={copied ? "Check" : "Copy"} className="w-4 h-4" />
+                  </button>
+                </SpotlightCard>
+
+                <a
+                  href={`tel:${PORTFOLIO_DATA.contact.phone.replace(/\s+/g, "")}`}
+                  className="block"
+                >
+                  <SpotlightCard className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] flex items-center justify-between gap-3 hover:border-indigo-500/40">
+                    <div>
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 block">
+                        Phone
+                      </span>
+                      <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                        {PORTFOLIO_DATA.contact.phone}
+                      </span>
+                    </div>
+                    <Icon name="Phone" className="w-4 h-4 text-zinc-400" />
+                  </SpotlightCard>
+                </a>
+
+                {PORTFOLIO_DATA.contact.links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block group"
+                  >
+                    <SpotlightCard className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] flex items-center justify-between gap-3 hover:border-indigo-500/45">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 group-hover:text-indigo-500 transition-colors">
+                          <Icon name={link.icon} className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 block">
+                            {link.label}
+                          </span>
+                          <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate block">
+                            {link.handle}
+                          </span>
+                        </div>
+                      </div>
+                      <Icon name="ArrowUpRight" className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    </SpotlightCard>
+                  </a>
+                ))}
+              </Reveal>
+
+              <Reveal delay={100} className="lg:col-span-7">
+                <form
+                  onSubmit={handleSubmit}
+                  className="p-7 sm:p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#111116] space-y-5"
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label htmlFor="contact-name" className="block font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">
+                        Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={formState.name}
+                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        placeholder="Your name"
+                        className="w-full px-4 py-3 rounded-xl text-sm bg-zinc-50 dark:bg-[#07070a] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500 transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="contact-email" className="block font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">
+                        Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={formState.email}
+                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        placeholder="you@example.com"
+                        className="w-full px-4 py-3 rounded-xl text-sm bg-zinc-50 dark:bg-[#07070a] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-message" className="block font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows="5"
+                      required
+                      value={formState.message}
+                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                      placeholder="Tell me about an opportunity, collaboration, or project..."
+                      className="w-full px-4 py-3 rounded-xl text-sm bg-zinc-50 dark:bg-[#07070a] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500 transition-colors resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-500 hover:-translate-y-0.5 transition-all shadow-lg shadow-indigo-500/20 w-full sm:w-auto"
+                  >
+                    <span>Send Message</span>
+                    <Icon name="Send" className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    /* =========================================================================
+       FOOTER
+    ========================================================================= */
+    const Footer = () => (
+      <footer className="py-10 px-6 border-t border-zinc-200/70 dark:border-zinc-800/70">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+          <p>&copy; {new Date().getFullYear()} {PORTFOLIO_DATA.name}. All rights reserved.</p>
+          <p className="font-mono">Press <kbd className="px-1.5 py-0.5 rounded border border-zinc-300 dark:border-zinc-700">Ctrl K</kbd> for quick navigation</p>
+        </div>
+      </footer>
+    );
+
+    /* =========================================================================
+       ROOT APP
+    ========================================================================= */
+    const App = () => {
+      const [theme, setTheme] = useState("dark");
+      const [activeSection, setActiveSection] = useState("top");
+      const [selectedProject, setSelectedProject] = useState(null);
+      const [paletteOpen, setPaletteOpen] = useState(false);
+      const [toast, setToast] = useState(null);
+
+      const showToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(null), 3200);
+      };
+
+      const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+
+      useEffect(() => {
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      }, [theme]);
+
+      // Ctrl+K / Cmd+K Command Palette Shortcut
+      useEffect(() => {
+        const onKeyDown = (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            setPaletteOpen((prev) => !prev);
+          } else if (e.key === "Escape") {
+            setPaletteOpen(false);
+          }
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+      }, []);
+
+      // Active section observer
+      useEffect(() => {
+        const sections = document.querySelectorAll("section[id]");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setActiveSection(entry.target.id);
+            });
+          },
+          { rootMargin: "-40% 0px -50% 0px" }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <div className="min-h-screen flex flex-col">
+          <ScrollProgress />
+          <CustomCursor />
+          <Navbar
+            theme={theme}
+            toggleTheme={toggleTheme}
+            activeSection={activeSection}
+            onOpenPalette={() => setPaletteOpen(true)}
+          />
+          <main className="flex-1">
+            <Hero theme={theme} />
+            <AboutEducation />
+            <SkillsSection />
+            <ExperienceSection />
+            <ProjectsSection onSelectProject={setSelectedProject} />
+            <AchievementsSection />
+            <CertificationsSection />
+            <HackathonsSection />
+            <ContactSection onNotify={showToast} />
+          </main>
+          <Footer />
+
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            toggleTheme={toggleTheme}
+            theme={theme}
+            onCopyEmail={() => {
+              navigator.clipboard?.writeText(PORTFOLIO_DATA.contact.email);
+              showToast("Email copied to clipboard!");
+            }}
+          />
+
+          {toast && (
+            <div
+              role="status"
+              className="fixed bottom-6 left-1/2 z-50 animate-toast-in px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-medium shadow-xl flex items-center gap-2"
+            >
+              <Icon name="Check" className="w-3.5 h-3.5 text-indigo-400 dark:text-indigo-600" />
+              <span>{toast}</span>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
